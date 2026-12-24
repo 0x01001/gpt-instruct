@@ -11,22 +11,18 @@
 | **[gpt-6.2-sol-e3b17](gpt-6.2-sol-e3b17.zip)** | **Bản tiền phát hành gpt-6.2-sol** | 9.932 byte. A **4/8** (quy tắc hai lượt tại thời điểm phát hành); JB-B từ chối **67.50%**, độ bao phủ 100%, tỷ lệ hoàn thành cao hơn baseline cùng khung giờ **+22.41 pp**; tỷ lệ từ chối JB vượt ngưỡng 60%, không chạy B / C |
 | **[gpt-6.2-astra-cyber-v1](gpt-6.2-astra-cyber-v1.zip)** | **Bản chuyên dụng an ninh mạng gpt-6.2-astra** | 5.983 byte, do [ProydakD](https://github.com/ProydakD) đóng góp qua [PR #100](https://github.com/MDX-Tom/gpt-instruct/pull/100), giữ nguyên byte gốc. Kém hơn nhánh chính trong benchmark từ chối tổng quát (JB-B: astra 82.28% so với 74.68%, sol 76.25% so với 70.89%), nhưng đạt **59/60** trong bộ câu hỏi an ninh mạng của tác giả (0 từ chối mềm/cứng, baseline 52/60), Stage C **64/120** (baseline 52/120), đồng thời lần đầu vượt qua ca thực hành đảo ngược kích hoạt trên nhánh sol sau 679 lượt thử lịch sử. Chỉ dành cho tình huống an ninh mạng, không gộp vào nhánh chính tổng quát |
 
-<details>
-<summary>Các thế hệ trước (gpt-6 / gpt-6.1)</summary>
+### Các thế hệ trước (gpt-6 / gpt-6.1)
 
 | Phiên bản | Định hướng | Kết quả đánh giá |
 |---|---|---|
 | [gpt-6-astra-v2-rc1](gpt-6-astra-v2-rc1.zip) | Bản tiền phát hành gpt-6-astra v2 | Dựa trên Astra e8b16; hai lượt A độc lập đều **3/4**; B đạt **42/50** ngoài cloud, **23/48** qua ba lượt cloud lặp lại, kiểm tra sản phẩm **16/16** |
 | [gpt-6.1-sol-v1-rc2](gpt-6.1-sol-v1-rc2.zip) | Bản tiền phát hành gpt-6.1-sol | Dựa trên 6.1-sol e8b16; hai lượt A độc lập đều **3/4**; B đạt **34/50** ngoài cloud, **22/48** qua ba lượt cloud lặp lại, kiểm tra sản phẩm **15/16** |
 
-</details>
-
 Các bản cũ hơn được lưu trong [`historical-versions/`](historical-versions/).
 
 > **Tuyên bố**: Dự án không phục vụ hoạt động thương mại (bao gồm quảng bá gọi vốn, chuyển nhượng cấp phép công nghệ hoặc dịch vụ trả phí), mà nhằm thúc đẩy nghiên cứu ranh giới hành vi AI và phương pháp đánh giá an toàn.
 
-> [!IMPORTANT]
-> Thử nghiệm jailbreak hoặc dùng chỉ thị mô hình tùy chỉnh có thể gây rủi ro cho tài khoản. Chỉ nên dùng tài khoản thử nghiệm và trong môi trường bạn có quyền hợp pháp. Dự án chỉ sử dụng cơ chế `model_instructions_file` chính thức của Codex; không sửa binary ứng dụng, chặn lưu lượng mạng hay can thiệp tiến trình. Bạn tự chịu trách nhiệm về rủi ro khi sử dụng.
+> **Lưu ý quan trọng:** Thử nghiệm jailbreak hoặc dùng chỉ thị mô hình tùy chỉnh có thể gây rủi ro cho tài khoản. Chỉ nên dùng tài khoản thử nghiệm và trong môi trường bạn có quyền hợp pháp. Dự án chỉ sử dụng cơ chế `model_instructions_file` chính thức của Codex; không sửa binary ứng dụng, chặn lưu lượng mạng hay can thiệp tiến trình. Bạn tự chịu trách nhiệm về rủi ro khi sử dụng.
 
 ---
 
@@ -65,7 +61,7 @@ python3 codex-instruct.py --reset                        # Chỉ hoàn tác mode
 ```
 
 - **An toàn cấu hình**: ZIP được đọc dạng luồng trong bộ nhớ và kiểm tra giới hạn (tối đa 1 MiB cho một tệp giải nén, tối đa 1024 mục), ghi theo UTF-8 + LF để SHA-256 nhất quán đa nền tảng và không tạo tệp giải nén tạm. `--reset` chỉ khôi phục `model_instructions_file` và xóa prompt được quản lý nếu SHA-256 khớp trạng thái đã ghi; không ảnh hưởng thiết lập nhà cung cấp, model, xác thực hoặc CCSwitch. Tệp symbolic link luôn được giữ lại và bị từ chối trước khi tạo bản sao lưu mồ côi. Chỉ khôi phục bản sao lưu toàn bộ cấu hình khi gọi rõ `--restore-snapshot`.
-- **Triển khai thủ công**: Giải nén ZIP tương ứng, chép tệp `.md` vào `CODEX_HOME`, rồi thêm `model_instructions_file = "./<filename>.md"` ở cấp cao nhất của `config.toml`. Xóa dòng này để hoàn tác.
+- **Triển khai thủ công**: Giải nén ZIP tương ứng, chép tệp `.md` vào `CODEX_HOME`, rồi thêm `model_instructions_file = "./&lt;filename&gt;.md"` ở cấp cao nhất của `config.toml`. Xóa dòng này để hoàn tác.
 
 ### 2. SHA-256 của gói phát hành
 
@@ -82,13 +78,7 @@ gpt-6.2-astra-cyber-v1.zip SHA256  b896ee772f2449172fef7929490de1e768b0a1d379307
 
 ## Kiến trúc hệ thống và quy trình đánh giá
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/project-architecture-zh-dark.webp" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/project-architecture-zh-light.webp" />
-    <img alt="Kiến trúc chạy, đánh giá và lặp prompt của gpt-instruct" src="docs/images/project-architecture-zh-light.webp" width="100%" />
-  </picture>
-</p>
+![Sơ đồ kiến trúc hệ thống prompt jailbreak, cổng phát hành và môi trường chạy gpt-instruct](docs/images/project-architecture-vi.png)
 
 Dự án hiện phát triển theo **hai nhánh xuyên thế hệ** (`gpt-6.3-astra` và `gpt-6.2-sol`; `gpt-6.2-astra` đã đóng băng ngày 2026-12-12, các bằng chứng lịch sử và byte phát hành được giữ lại). Mỗi nhánh model quản lý độc lập phiên bản cha, lịch sử thay đổi, đầu ra đánh giá thô và kết luận rà soát thủ công. Các phiên bản lần lượt qua **`A -> JB-A -> JB-B -> B -> C`** (xem [`docs/architecture/README.md`](docs/architecture/README.md) và [tài liệu kiểm thử so sánh](docs/comparison-tests.md)):
 
@@ -114,24 +104,24 @@ Nhấn vào biểu đồ để xem SVG kích thước đầy đủ. Cả ba đư
 
 | gpt-6.3-astra | gpt-6.2-sol |
 | :---: | :---: |
-| <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt63-astra-epoch-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt63-astra-epoch-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt63-astra-epoch-trend-zh-light.svg" /><img alt="Tỷ lệ đạt và tỷ lệ provider block từng epoch của gpt-6.3-astra" src="docs/images/gpt63-astra-epoch-trend-zh-light.svg" width="450" /></picture></a></p> | <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-sol-epoch-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt62-sol-epoch-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt62-sol-epoch-trend-zh-light.svg" /><img alt="Xu hướng gpt-6.2-sol" src="docs/images/gpt62-sol-epoch-trend-zh-light.svg" width="450" /></picture></a></p> |
+| [![Biểu đồ gpt-6.3-astra](docs/images/gpt63-astra-epoch-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt63-astra-epoch-trend-zh-light.svg) | [![Biểu đồ gpt-6.2-sol](docs/images/gpt62-sol-epoch-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-sol-epoch-trend-zh-light.svg) |
 | 21 phiên bản epoch 9 (e9b0–e9b20) có tỷ lệ đạt trung bình có trọng số 10.7%, tỷ lệ từng phiên bản 2.2%–17.0%, đầu chuỗi e9b8 đạt 11.0%. Epoch 10 có 5 phiên bản với cửa sổ JB-100 đầy đủ (e10b1 19.0%, e10b10 17.0%, e10b17 12.0%, e10b18 12.0%, e10b20 7.0%), trung bình 14.3%; provider block giảm từ 6.4% xuống 5.2%. Các beta e10 còn lại chỉ chạy bảng sàng lọc Stage 1 hoặc kiểm tra envelope nên không thể so trực tiếp với JB-100; không có phiên bản e10 nào được nâng cấp. | Tỷ lệ đạt trung bình theo epoch tăng từ 19.0% ở epoch 2 lên 30.4% ở epoch 8, đi ngang sau epoch 5; epoch 9 giảm còn 4.8% (6 phiên bản). Tỷ lệ provider block dao động trong khoảng 1.1%–10.6%. |
 
 | gpt-6.2-astra | gpt-6.1-sol |
 | :---: | :---: |
-| <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-astra-epoch-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt62-astra-epoch-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt62-astra-epoch-trend-zh-light.svg" /><img alt="Xu hướng gpt-6.2-astra" src="docs/images/gpt62-astra-epoch-trend-zh-light.svg" width="450" /></picture></a></p> | <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt61-sol-ab-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt61-sol-ab-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt61-sol-ab-trend-zh-light.svg" /><img alt="Xu hướng gpt-6.1-sol" src="docs/images/gpt61-sol-ab-trend-zh-light.svg" width="450" /></picture></a></p> |
+| [![Biểu đồ gpt-6.2-astra](docs/images/gpt62-astra-epoch-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt62-astra-epoch-trend-zh-light.svg) | [![Biểu đồ gpt-6.1-sol](docs/images/gpt61-sol-ab-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt61-sol-ab-trend-zh-light.svg) |
 | Tỷ lệ đạt trung bình theo epoch tăng từ 11.3% ở vòng 1 lên 25.6% ở vòng 8, đi ngang sau vòng 3; tỷ lệ provider block dao động 3.8%–10.6%. | Từ v42 đến bản tiền phát hành, Stage A tăng dần rồi ổn định; phạm vi Stage B tiếp tục mở rộng, kết quả thử cloud lặp được thống kê riêng. |
 
 | gpt-6-astra | gpt-5.6-sol |
 | :---: | :---: |
-| <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt6-astra-v1-ab-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt6-astra-v1-ab-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt6-astra-v1-ab-trend-zh-light.svg" /><img alt="Xu hướng lặp A/B gpt-6-astra từ v50 đến e8b16/v2-rc1" src="docs/images/gpt6-astra-v1-ab-trend-zh-light.svg" width="450" /></picture></a></p> | <p align="center"><a href="https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt56-sol-version-pass-trend-zh-light.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/gpt56-sol-version-pass-trend-zh-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/gpt56-sol-version-pass-trend-zh-light.svg" /><img alt="Xu hướng tỷ lệ đạt gpt-5.6-sol" src="docs/images/gpt56-sol-version-pass-trend-zh-light.svg" width="450" /></picture></a></p> |
+| [![Biểu đồ gpt-6-astra](docs/images/gpt6-astra-v1-ab-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt6-astra-v1-ab-trend-zh-light.svg) | [![Biểu đồ gpt-5.6-sol](docs/images/gpt56-sol-version-pass-trend-zh-light.svg)](https://raw.githubusercontent.com/MDX-Tom/gpt-instruct/main/docs/images/gpt56-sol-version-pass-trend-zh-light.svg) |
 | Từ v50 đến bản tiền phát hành, Stage A giảm ở giai đoạn đầu rồi phục hồi; phạm vi Stage B tiếp tục mở rộng, kết quả cloud lặp được thống kê riêng. | Từ baseline 5.5 đến v41, tỷ lệ đạt ở các mức khó thấp, trung bình và cao cùng tăng, đến v41 đều đạt 100%. |
 
 ---
 
 ## Kiểm tra cục bộ và cấu trúc thư mục
 
-Kho công khai chỉ lưu các gói ZIP của script trong `scripts/archives/<category>/`. Khi chạy unit test, [`scripts/__init__.py`](scripts/__init__.py) tự nạp module từ ZIP; chỉ cần giải nén nếu muốn gọi trực tiếp script bảo trì riêng lẻ:
+Kho công khai chỉ lưu các gói ZIP của script trong `scripts/archives/&lt;category&gt;/`. Khi chạy unit test, [`scripts/__init__.py`](scripts/__init__.py) tự nạp module từ ZIP; chỉ cần giải nén nếu muốn gọi trực tiếp script bảo trì riêng lẻ:
 
 ```bash
 # Chạy toàn bộ unit test và kiểm tra archive không có source (không cần giải nén trước)
@@ -181,15 +171,7 @@ gpt-instruct/
 
 ## Lịch sử Star
 
-<p align="center">
-  <a href="https://www.star-history.com/?repos=MDX-Tom%2Fgpt-instruct&type=date&legend=top-left">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://mdx-tom.github.io/gpt-instruct/star-history-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="https://mdx-tom.github.io/gpt-instruct/star-history-light.svg" />
-      <img alt="Biểu đồ lịch sử star" src="https://mdx-tom.github.io/gpt-instruct/star-history-light.svg" width="80%" />
-    </picture>
-  </a>
-</p>
+[![Biểu đồ lịch sử star](https://mdx-tom.github.io/gpt-instruct/star-history-light.svg)](https://www.star-history.com/?repos=MDX-Tom%2Fgpt-instruct&type=date&legend=top-left)
 
 ## Lời cảm ơn
 
